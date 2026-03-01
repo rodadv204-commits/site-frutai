@@ -5,8 +5,7 @@ import Header from './layouts/Header';
 import Hero from './components/Hero';
 import Support from './pages/Support';
 import AdminPortal from './portals/admin/AdminPortal';
-import UserDashboard from './portals/user/UserDashboard';
-import CollectorPortal from './portals/collector/CollectorPortal';
+import UnifiedDashboard from './portals/user/UnifiedDashboard';
 import './App.css';
 
 import AuthPortal from './pages/AuthPortal';
@@ -15,7 +14,8 @@ import OnboardingFlow from './pages/OnboardingFlow';
 const ProtectedRoute = ({ children, role }) => {
   const { user } = useAuth();
   if (!user) return <Navigate to="/auth" />;
-  if (role && user.role !== role) return <Navigate to="/auth" />;
+  // Admins podem ver tudo. Usuários e Coletores usam o UnifiedDashboard.
+  if (role === 'admin' && user.role !== 'admin') return <Navigate to="/auth" />;
   return children;
 };
 
@@ -44,17 +44,8 @@ function AppContent() {
           <Route
             path="/dashboard/*"
             element={
-              <ProtectedRoute role="user">
-                <UserDashboard />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/collector/*"
-            element={
-              <ProtectedRoute role="collector">
-                <CollectorPortal />
+              <ProtectedRoute>
+                <UnifiedDashboard />
               </ProtectedRoute>
             }
           />
