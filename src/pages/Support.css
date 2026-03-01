@@ -1,0 +1,35 @@
+.support-section {
+    padding: 4rem;
+    border-radius: 40px;
+    margin-top: 5rem;
+    text-align: center;
+}
+
+.support-content p {
+    margin-bottom: 3rem;
+    color: var(--text-muted);
+}
+
+.support-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.02);
+    color: white;
+    font-family: inherit;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+}

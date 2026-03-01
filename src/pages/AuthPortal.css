@@ -1,0 +1,79 @@
+.auth-portal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding-top: 5rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 3rem;
+    border-radius: 40px;
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 1rem;
+}
+
+.auth-card p {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.role-options {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.role-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.role-card:hover {
+    background: var(--glass-border);
+    transform: scale(1.02);
+}
+
+.role-icon {
+    background: var(--glass-border);
+    padding: 0.75rem;
+    border-radius: 12px;
+    color: var(--primary);
+}
+
+.role-text {
+    flex: 1;
+}
+
+.role-text h4 {
+    margin-bottom: 0.2rem;
+}
+
+.role-text span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.admin-role .role-icon {
+    color: var(--secondary);
+}
+
+.register-promo {
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.register-promo p {
+    margin-bottom: 1.5rem;
+}
