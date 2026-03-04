@@ -1,11 +1,13 @@
 .header {
-    position: fixed;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+    margin-bottom: 2rem;
+    border-top: none;
+    border-radius: 0 0 20px 20px;
 }
 
 .header-content {
@@ -14,34 +16,112 @@
     align-items: center;
 }
 
-.logo {
+.brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 10px;
+    text-decoration: none;
     font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary);
+    font-weight: 900;
+}
+
+.logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.executive-tag {
+    font-size: 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 5px;
+    color: var(--text-muted);
 }
 
 .nav {
     display: flex;
+    align-items: center;
     gap: 2rem;
 }
 
 .nav a {
+    color: var(--text);
     text-decoration: none;
-    color: var(--text-muted);
-    font-weight: 500;
-    transition: color 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
 }
 
 .nav a:hover {
-    color: var(--text);
+    color: var(--primary);
 }
 
-.actions {
+.language-switcher {
     display: flex;
-    gap: 1rem;
+    gap: 8px;
+    background: var(--glass);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.lang-btn:hover {
+    opacity: 0.8;
+    filter: grayscale(50%);
+}
+
+.lang-btn.active {
+    opacity: 1;
+    filter: grayscale(0%);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-small {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+}
+
+.btn-icon {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 0, 0, 0.1);
+    border-color: rgba(255, 0, 0, 0.3);
+    color: #ef4444;
 }
 
 @media (max-width: 768px) {

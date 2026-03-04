@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Header from './layouts/Header';
 import Hero from './components/Hero';
@@ -12,10 +12,13 @@ import AuthPortal from './pages/AuthPortal';
 import OnboardingFlow from './pages/OnboardingFlow';
 
 const ProtectedRoute = ({ children, role }) => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+
+  if (loading) return <div className="loading-screen glass">Loading Frutai...</div>;
   if (!user) return <Navigate to="/auth" />;
-  // Admins podem ver tudo. Usuários e Coletores usam o UnifiedDashboard.
-  if (role === 'admin' && user.role !== 'admin') return <Navigate to="/auth" />;
+
+  if (role === 'admin' && user.role !== 'admin') return <Navigate to="/dashboard" />;
+
   return children;
 };
 
@@ -49,28 +52,41 @@ function AppContent() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
 
-      <footer className="footer container">
-        <div className="footer-links">
-          <a href="#">Termos</a>
-          <a href="#">Privacidade</a>
-          <Link to="/auth">Portais</Link>
-          {user && <a href="#" onClick={logout} style={{ marginLeft: '1rem' }}>Sair</a>}
+      <footer className="footer container animate-fade">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <h3 className="gradient-text">FRUTAI</h3>
+            <p>Inteligência de Alimentos para uma vida sênior.</p>
+          </div>
+          <div className="footer-links">
+            <Link to="/support">Suporte</Link>
+            <Link to="/auth">Entrar</Link>
+            {user && <span className="logout-link" onClick={logout}>Sair</span>}
+          </div>
         </div>
-        <p>&copy; 2026 Frutai - Inteligência de Alimentos. Todos os direitos reservados.</p>
+        <div className="footer-bottom">
+          <p>&copy; 2026 Frutai. Todos os direitos reservados.</p>
+        </div>
       </footer>
     </div>
   );
 }
 
+import { LanguageProvider } from './context/LanguageContext';
+
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <AppContent />
-      </Router>
+      <LanguageProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </LanguageProvider>
     </AuthProvider>
   );
 }
